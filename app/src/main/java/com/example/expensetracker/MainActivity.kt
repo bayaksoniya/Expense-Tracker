@@ -30,7 +30,6 @@ class MainActivity : ComponentActivity() {
                 var tab by rememberSaveable { mutableStateOf("home") }
                 val openTab = { next: String -> tab = next }
 
-                // Load this user's expenses, and clear them on log out
                 LaunchedEffect(user?.id) {
                     if (user != null) data.start(user.id) else data.stop()
                 }
